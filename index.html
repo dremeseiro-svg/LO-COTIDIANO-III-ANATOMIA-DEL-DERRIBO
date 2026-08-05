@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>PROYECTO BULD - POEMAS - LO COTIDIANO II - LA ANATOMÍA DEL DERRIBO - DANIEL REMESEIRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Roboto:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 10mm 12mm 10mm 12mm;
+            @bottom-right {
+                content: "Página " counter(page) " de " counter(pages);
+                font-family: 'Courier Prime', monospace;
+                font-size: 8pt;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+            @bottom-left {
+                content: "PROYECTO BULD · LO COTIDIANO II";
+                font-family: 'Courier Prime', monospace;
+                font-size: 8pt;
+                font-weight: bold;
+                letter-spacing: 1px;
+            }
+        }
+
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body, html {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0; 
+            padding: 0;
+            font-family: 'Courier Prime', monospace;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* PAGINACIÓN EXPLICITA */
+        .page {
+            width: 100%;
+            height: 270mm;
+            page-break-after: always;
+            box-sizing: border-box;
+            display: table;
+            table-layout: fixed;
+        }
+
+        .page-last {
+            page-break-after: avoid;
+        }
+
+        .page-inner {
+            display: table-cell;
+            vertical-align: middle;
+            width: 100%;
+        }
+
+        /* --- CONTENEDOR BASTIDOR MAESTRO DADÁ --- */
+        .dada-container {
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+            border: 4px solid #000;
+            padding: 40px 30px;
+            position: relative;
+            background: #fff;
+            box-shadow: -10px 10px 0px #000;
+            box-sizing: border-box;
+        }
+
+        .dada-header {
+            font-family: 'Roboto', sans-serif;
+            font-style: italic;
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            border-bottom: 3px double #000;
+            padding-bottom: 12px;
+            margin-bottom: 40px;
+            display: block;
+            clear: both;
+            color: #000;
+        }
+
+        /* --- TIPOGRAFÍA Y OPERADORES DADAÍSTAS --- */
+        .block-black {
+            background: #000;
+            color: #fff;
+            padding: 3px 8px;
+            font-weight: bold;
+            display: inline-block;
+            letter-spacing: 2px;
+        }
+
+        .block-outline {
+            border: 2px solid #000;
+            padding: 2px 6px;
+            font-family: 'Roboto', sans-serif;
+            font-style: italic;
+            font-weight: 700;
+            color: #000;
+        }
+
+        .rotated-drastic {
+            display: inline-block;
+            transform: rotate(-4deg);
+            background: #000;
+            color: #fff;
+            padding: 5px 10px;
+            font-family: 'Roboto', sans-serif;
+            font-style: italic;
+            font-weight: 700;
+            margin: 12px 0;
+        }
+
+        .rotated-soft {
+            display: inline-block;
+            transform: rotate(2deg);
+            border-bottom: 2px solid #000;
+            background: #f0f0f0;
+            padding: 3px 8px;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .dada-line {
+            margin: 35px 0;
+            line-height: 2.0;
+            font-size: 1.05rem;
+            position: relative;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .cross-axis {
+            writing-mode: vertical-rl;
+            text-transform: uppercase;
+            font-weight: 900;
+            letter-spacing: 3px;
+            font-size: 0.75rem;
+            border-left: 2px solid #000;
+            padding-left: 4px;
+            float: right;
+            margin-left: 15px;
+            height: 140px;
+            background: #fff;
+            color: #000;
+            border-right: 2px solid #000;
+        }
+
+        .exquisite-zone {
+            background: repeating-linear-gradient(
+                90deg,
+                #000,
+                #000 10px,
+                #fff 10px,
+                #fff 14px
+            );
+            color: #fff;
+            padding: 4px;
+            margin: 50px 0;
+            text-align: center;
+        }
+
+        .exquisite-inner {
+            background: #000;
+            color: #fff;
+            letter-spacing: 4px;
+            padding: 10px;
+            font-size: 1rem;
+            font-family: 'Roboto', sans-serif;
+            font-style: italic;
+            font-weight: 700;
+        }
+
+        .shift-right { margin-left: 10%; }
+        .shift-far-right { margin-left: 20%; }
+        .shift-center { text-align: center; }
+
+        .spacer-medium {
+            margin-top: 50px !important;
+        }
+
+        /* --- SECCIÓN HOJA 2: FICHA Y CURATORIAL --- */
+        .meta-container {
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+            border: 4px solid #000;
+            padding: 16px 18px;
+            background: #fff;
+            box-shadow: -10px 10px 0px #000;
+            box-sizing: border-box;
+        }
+
+        .meta-header {
+            font-family: 'Roboto', sans-serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            border-bottom: 3px double #000;
+            padding-bottom: 6px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            color: #000;
+        }
+
+        .ficha-tecnica {
+            font-size: 0.82rem;
+            line-height: 1.45;
+            background: #f4f4f4;
+            border: 2px solid #000;
+            padding: 8px 12px;
+            margin-bottom: 12px;
+            color: #000;
+            font-weight: 700;
+        }
+
+        .ficha-tecnica strong {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #000;
+            font-weight: 900;
+        }
+
+        .nota-curatorial {
+            font-size: 0.92rem;
+            line-height: 1.48;
+            text-align: justify;
+            border-left: 4px solid #000;
+            padding-left: 14px;
+            font-style: normal;
+            font-family: 'Roboto', sans-serif;
+            color: #000;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .nota-curatorial h4 {
+            margin: 0 0 8px 0;
+            font-family: 'Roboto', sans-serif;
+            font-style: italic;
+            font-size: 1.18rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #000;
+            border-bottom: 2px solid #000;
+            padding-bottom: 4px;
+        }
+
+        .nota-curatorial p {
+            margin: 0 0 8px 0;
+            color: #000;
+        }
+
+        .nota-curatorial p:last-child {
+            margin-bottom: 0;
+        }
+
+        .footer-dada {
+            margin-top: 20px;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            border-top: 2px solid #000;
+            padding-top: 8px;
+            display: block;
+            clear: both;
+            font-weight: 900;
+            font-family: 'Courier Prime', monospace;
+            color: #000;
+        }
+
+        .footer-right {
+            float: right;
+        }
+
+        /* --- BOTÓN IMPRIMIR --- */
+        .print-control {
+            margin: 15px auto 0 auto;
+            width: 100%;
+            max-width: 680px;
+            text-align: center;
+        }
+
+        .btn-print {
+            background: #000;
+            color: #fff;
+            border: 2px solid #000;
+            padding: 10px 20px;
+            font-family: 'Courier Prime', monospace;
+            font-size: 0.85rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: -4px 4px 0px #000;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+        }
+
+        @media screen and (max-width: 768px) {
+            .dada-container, .meta-container {
+                padding: 20px 14px;
+                box-shadow: -5px 5px 0px #000;
+            }
+            .nota-curatorial {
+                font-size: 1.05rem;
+                line-height: 1.55;
+                padding-left: 12px;
+                text-align: left;
+            }
+            .dada-header {
+                font-size: 1.4rem;
+                margin-bottom: 25px;
+            }
+            .dada-line {
+                margin: 25px 0;
+            }
+            .exquisite-zone {
+                margin: 30px 0;
+            }
+            .spacer-medium {
+                margin-top: 30px !important;
+            }
+        }
+
+        @media print {
+            .page-wrapper {
+                padding: 0 !important;
+            }
+            .page {
+                height: 100vh !important;
+                max-height: 100vh !important;
+                page-break-after: always !important;
+                box-sizing: border-box;
+            }
+            .page-last {
+                page-break-after: avoid !important;
+            }
+            .dada-container, .meta-container { 
+                box-shadow: none !important;
+                max-width: 100% !important;
+            }
+            .print-control { 
+                display: none !important; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+    <!-- HOJA 1: POEMA VISUAL - LA ANATOMÍA DEL DERRIBO -->
+    <div class="page">
+        <div class="page-inner">
+            <div class="dada-container">
+                <div class="dada-header">
+                    <span>LA ANATOMÍA DEL DERRIBO</span>
+                </div>
+
+                <!-- BLOQUE I: LA EDAD Y EL DIAGNÓSTICO CONFUSO -->
+                <div class="dada-line">
+                    <span class="cross-axis">DESAMOR ‡ PRISA</span>
+                    <div style="margin-bottom: 10px;">
+                        <span class="block-outline" style="font-size: 0.8rem; font-family: 'Courier Prime', monospace; font-style: normal;">[ DIAGNÓSTICO ‡ SOLASTALGIA ]</span>
+                    </div>
+                    <span class="block-black">A DETERMINADA EDAD EL CUERPO PIDE DIPLOMACIA</span> ➔ <span class="rotated-soft">Y LE DAMOS HIPERACTIVIDAD</span> ¶ <br><br>
+                    <div style="text-align: center; margin-top: 4px;">
+                        CONFUNDIR EL MALESTAR CON MAL CARÁCTER ➔ <span class="block-black">LA RABIA CON INVIERNO</span> ➔ <span class="rotated-soft">LA ENFERMEDAD CON FALTA DE VOLUNTAD</span>
+                    </div>
+                </div>
+
+                <!-- ZONA DE TRAMADO CONCEPTUAL: LA FACHADA Y LA SOLASTALGIA -->
+                <div class="exquisite-zone">
+                    <div class="exquisite-inner">
+                       [ ░▒ SOLASTALGIA: EL PAISAJE INTERIOR HA CAMBIADO Y SEGUIMOS PAGANDO ALQUILER ▓▒ ]
+                    </div>
+                </div>
+
+                <!-- BLOQUE II: EL SEGUNDO GOLPE Y LA FALSA EMPATÍA -->
+                <div class="dada-line">
+                    <span class="shift-far-right">➔ EL SEGUNDO GOLPE §</span><br>
+                    <div class="shift-center" style="margin: 8px 0;">
+                        <span class="block-outline">NO ES LA HERIDA: ES EL JUICIO DEL ENTORNO</span> ::: ░▒▓
+                    </div>
+                    <span class="shift-center" style="display:block; margin: 10px 0;">
+                        <span class="rotated-drastic">COMBATIR EL COLAPSO CON AGENDAS LLENAS Y ACTITUDES MISERABLES</span>
+                    </span>
+                    <br>
+                    <div style="text-align: center; margin: 12px 0;">
+                        <span class="rotated-soft">EL MIEDO A ENVEJECER</span> ::: <span class="block-black">DISFRAZADO DE RIGIDEZ</span>
+                    </div>
+                    <div style="text-align: center; margin-bottom: 12px;">
+                        ::: LA IMPACIENCIA COMO ESCUDO :::
+                    </div>
+                    
+                    <span class="shift-right" style="display:block; margin-top: 14px;">
+                        ➔ <span class="rotated-soft">SIN FRIVOLIDAD</span> <span class="block-black">EL FUEGO AÚN QUEMA BAJO LOS RESIDUOS</span> ➔
+                    </span>
+                </div>
+
+                <div class="footer-dada">
+                    <span>© Daniel Remeseiro · PROYECTO BULD</span>
+                    <span class="footer-right">HOJA 1 DE 2 · LO COTIDIANO III</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HOJA 2: FICHA TÉCNICA Y NOTA CURATORIAL -->
+    <div class="page page-last">
+        <div class="page-inner">
+            <div class="meta-container">
+                <div class="meta-header">
+                    CURATORIAL
+                </div>
+
+                <!-- BLOQUE DE CATALOGACIÓN -->
+                <div class="ficha-tecnica">
+                    <strong>CATALOGACIÓN:</strong> BULD-LO COTIDIANO-III<br>
+                    <strong>TÍTULO:</strong> LO COTIDIANO III: LA ANATOMÍA DEL DERRIBO<br>
+                    <strong>AUTOR:</strong> Daniel Remeseiro<br>
+                    <strong>FECHA:</strong> A Coruña, Agosto 2026<br>
+                    <strong>TÉCNICA:</strong> Dispositivo neodadaísta dinámico (HTML5/CSS3) y salida A4 de dos páginas.
+                </div>
+
+                <!-- NOTA CURATORIAL -->
+                <div class="nota-curatorial">
+                    <h4>LA ANATOMIA DEL DERRIBO</h4>
+                    
+                    <p>Tratar la depresión sin frivolidad exige despojarla de la épica romántica y de la condescendencia clínica. A cierta edad, el desplome no llega como una tormenta súbita, sino como una sedimentación inevitable: el peso acumulado de la prisa, las grietas del desamor y el vértigo mudo ante el envejecimiento. El verdadero peligro de este tránsito no reside únicamente en la avería interna, sino en el monumental malentendido con el que intentamos encubrirla. Confundimos el dolor con mal carácter, la desesperación con cansancio biológico y la rabia contenida con una simple falta de adaptación al ritmo ajeno.</p>
+
+                    <p>Para defendernos de ese abismo echamos mano de una estrategia perversa: la hiperactividad fingida. Llenamos las agendas de compromisos estériles y levantamos una coraza de rigidez, exhibiendo actitudes profundamente poco empáticas hacia los demás como si la dureza fuera un certificado de salud mental. Nos volvemos tacaños de comprensión justo cuando más la necesitamos. Es aquí donde encaja con precisión el "segundo golpe" del que hablaba Boris Cyrulnik: no basta con el trauma o la caída inicial; la estocada definitiva la asesta la mirada social, el estigma del entorno que juzga la vulnerabilidad como una falla moral o un capricho inadmisible.</p>
+
+                    <p>A todo ello se suma la solastalgia: esa nostalgia punzante de un territorio interior que ha sido destruido mientras aún lo habitamos. Sentir que el paisaje de la propia vida ha cambiado irreversiblemente y que ya no hay refugio al que regresar. Asumir este proceso implica renunciar a maquillar el colapso con consuelos de manual o falsas eficiencias; reconocer la devastación de los cimientos es el único punto de partida honesto para evitar que la ceguera cotidiana devore lo que aún permanece en pie.</p>
+                </div>
+
+                <div class="footer-dada">
+                    <span>© Daniel Remeseiro · PROYECTO BULD</span>
+                    <span class="footer-right">HOJA 2 DE 2 · LA ANATOMIA DEL DERRIBO</span>
+                </div>
+            </div>
+
+            <!-- BOTÓN DE IMPRESIÓN / PDF -->
+            <div class="print-control">
+                <button class="btn-print" onclick="window.print();">[ 🖨 IMPRIMIR / PDF ]</button> 
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
